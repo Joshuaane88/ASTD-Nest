@@ -1,26 +1,166 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Warm, cozy real-estate palette. One accent: terracotta. */
+@theme {
+  --color-cream: #faf5ee;
+  --color-cream-soft: #f2e9db;
+  --color-terracotta: #c15f3c;
+  --color-terracotta-dark: #a54e2f;
+  --color-terracotta-soft: #f6e7dd;
+}
+
+:root {
+  --background: #faf5ee;
+  --foreground: #3a3229;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---------------------------------------------------------------------------
+   Splash / loading screen (presentational only; see SplashScreen.tsx).
+   Sequence: "ASTD Nest" -> tagline -> morph into house icon -> dissolve.
+--------------------------------------------------------------------------- */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background);
+  transition:
+    opacity 550ms ease,
+    transform 550ms ease;
+}
+
+.splash--dissolve {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.splash__stage {
+  position: relative;
+  display: flex;
+  height: 120px;
+  width: 320px;
+  align-items: center;
+  justify-content: center;
+}
+
+.splash__text {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: splashTextOut 320ms ease-in 620ms both;
+}
+
+.splash__title {
+  font-size: 2.1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+  opacity: 0;
+  animation: splashTitleIn 420ms ease-out both;
+}
+
+.splash__tag {
+  font-size: 0.9rem;
+  color: #8a7d70;
+  opacity: 0;
+  animation: splashTagIn 420ms ease-out 300ms both;
+}
+
+.splash__icon {
+  position: absolute;
+  display: flex;
+  height: 88px;
+  width: 88px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  background: var(--color-terracotta);
+  color: #fff;
+  opacity: 0;
+  transform: scale(0.3);
+  box-shadow: 0 18px 44px -18px rgba(193, 95, 60, 0.65);
+  animation: splashIconIn 440ms cubic-bezier(0.2, 0.8, 0.3, 1.25) 600ms both;
+}
+
+@keyframes splashTitleIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splashTagIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splashTextOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+}
+
+@keyframes splashIconIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash,
+  .splash__title,
+  .splash__tag,
+  .splash__text,
+  .splash__icon {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+    transition-duration: 1ms;
+  }
+  .splash__icon {
+    opacity: 1;
+    transform: none;
+  }
+  .splash__text {
+    opacity: 0;
+  }
 }
